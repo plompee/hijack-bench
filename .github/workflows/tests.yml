@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run pytest
+      # The tables and the page must match the recorded episodes.
+      - run: uv run python -m hijack.report && git diff --exit-code web/data.js
